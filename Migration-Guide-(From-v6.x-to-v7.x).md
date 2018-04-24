@@ -29,18 +29,18 @@ With version 7 you can rewrite it to something like this.
 render() {
   return (
     <PlacesAutocomplete value={this.state.address} onChange={this.handleChange}>
-     {({ getInputProps, suggestions, getSuggestionItemProps }) => (
-       <div>
-         <input {...getInputProps({ placeholder: 'Search Places...'})} />
-         <div>
-           {suggestions.map(suggestion => (
+      {({ getInputProps, suggestions, getSuggestionItemProps }) => (
+        <div>
+          <input {...getInputProps({ placeholder: 'Search Places...' })} />
+          <div>
+            {suggestions.map(suggestion => (
               <div {...getSuggestionItemProps(suggestion)}>
-               {suggestion.description}
+                {suggestion.description}
               </div>
-           )}
-         <div>
-       </div>
-     )}
+            ))}
+          </div>
+        </div>
+      )}
     </PlacesAutocomplete>
   )
 }
